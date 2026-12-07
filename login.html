@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Mahasiswa - SIM Akademik UNBIN</title>
+  <style>
+    :root {
+      --navy: #084b83;
+      --navy-dark: #063862;
+      --green: #169668;
+      --text: #1f2937;
+      --border: #cbd5e1;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #084b83 0%, #0d68b3 65%, #169668 100%);
+      color: var(--text);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .login-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #f5b700;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .login-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .login-header p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .login-body {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(8, 75, 131, 0.12);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover {
+      background: var(--navy-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <div class="brand-badge">UNBIN</div>
+      <h1>SIM Akademik Mahasiswa</h1>
+      <p>Universitas Binaniaga Indonesia</p>
+    </div>
+
+    <div class="login-body">
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="npm">NPM</label>
+          <input type="text" id="npm" name="npm" value="11523009" placeholder="Masukkan NPM" required />
+        </div>
+
+        <div class="form-group">
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" name="nama" value="Muhamad Yusuf" placeholder="Masukkan Nama Mahasiswa" required />
+        </div>
+
+        <div class="form-group">
+          <label for="prodi">Prodi</label>
+          <select id="prodi" name="prodi" required>
+            <option value="Sistem Informasi" selected>Sistem Informasi</option>
+            <option value="Teknik Informatika">Teknik Informatika</option>
+            <option value="Manajemen">Manajemen</option>
+            <option value="Akuntansi">Akuntansi</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-login">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const mahasiswa = {
+        npm: document.getElementById("npm").value.trim(),
+        nama: document.getElementById("nama").value.trim(),
+        prodi: document.getElementById("prodi").value.trim()
+      };
+
+      localStorage.setItem("siakadMahasiswa", JSON.stringify(mahasiswa));
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

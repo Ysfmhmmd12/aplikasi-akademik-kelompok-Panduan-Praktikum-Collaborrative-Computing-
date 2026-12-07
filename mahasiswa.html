@@ -1,1 +1,215 @@
-<h1>Data Mahasiswa</h1>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Mahasiswa - SIM Akademik UNBIN</title>
+  <style>
+    :root {
+      --navy: #084b83;
+      --green: #169668;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dce3ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mini {
+      background: #f5b700;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 24px 40px;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .page-heading h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--green);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .biodata-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 36px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .bio-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      padding: 6px 0;
+      border-bottom: 1px dashed #eef2f6;
+    }
+
+    .bio-label {
+      color: #1d6fa5;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .biodata-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-mini">UNBIN</div>
+      <div>
+        <div style="font-size: 11px; opacity: 0.85;">SIM Akademik</div>
+        <div style="font-size: 15px; font-weight: 700;">Universitas Binaniaga Indonesia</div>
+      </div>
+    </div>
+
+    <nav class="topbar-nav">
+      <a class="nav-link" href="index.html">Dashboard</a>
+      <a class="nav-link active" href="mahasiswa.html">Data Mahasiswa</a>
+      <a class="nav-link" href="jadwal.html">Jadwal</a>
+      <a class="nav-link" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Akademik &gt; Data Mahasiswa</div>
+    <div class="page-heading">
+      <h2>Data Mahasiswa</h2>
+    </div>
+
+    <div class="card">
+      <div class="biodata-grid">
+        <div class="bio-row"><span class="bio-label">NPM / NIM</span><span id="dNpm">-</span></div>
+        <div class="bio-row"><span class="bio-label">Tahun Kurikulum</span><span>2020</span></div>
+        <div class="bio-row"><span class="bio-label">Nama Mahasiswa</span><span id="dNama">-</span></div>
+        <div class="bio-row"><span class="bio-label">Semester</span><span>7</span></div>
+        <div class="bio-row"><span class="bio-label">Program Studi</span><span id="dProdi">-</span></div>
+        <div class="bio-row"><span class="bio-label">Pembimbing Akademik</span><span>Irmayansyah, S. Kom., M. Kom.</span></div>
+        <div class="bio-row"><span class="bio-label">Status Mahasiswa</span><span>Aktif</span></div>
+        <div class="bio-row"><span class="bio-label">SKS Lulus / IPK Lulus</span><span>117 / 3.78</span></div>
+        <div class="bio-row"><span class="bio-label">Angkatan</span><span>2023</span></div>
+        <div class="bio-row"><span class="bio-label">Total SKS / IPK</span><span>117 / 3.78</span></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn-green" href="index.html">Ke Dashboard KRS &amp; KHS</a>
+        <a class="btn-outline" href="login.html">Ubah Data Login</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const saved = JSON.parse(localStorage.getItem("siakadMahasiswa") || "null");
+    const mhs = saved || {
+      npm: "11523009",
+      nama: "Muhamad Yusuf",
+      prodi: "Sistem Informasi"
+    };
+
+    document.getElementById("dNpm").textContent = mhs.npm;
+    document.getElementById("dNama").textContent = mhs.nama;
+    document.getElementById("dProdi").textContent = mhs.prodi;
+  </script>
+</body>
+</html>
